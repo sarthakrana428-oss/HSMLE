@@ -22,7 +22,7 @@ const API = {
     if (!path) return '/assets/images/product-placeholder.svg';
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
     const sep = path.includes('?') ? '&' : '?';
-    return `${API_CONFIG.BASE_URL}${path}${sep}v=hsmle_v12_single_wm`;
+    return `${API_CONFIG.BASE_URL}${path}${sep}v=hsmle_v20`;
   },
 
   async getGalleryManifest() {
@@ -49,7 +49,7 @@ const API = {
     if (!path) return '';
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
     const sep = path.includes('?') ? '&' : '?';
-    return `${API_CONFIG.BASE_URL}${path}${sep}v=hsmle_v12_single_wm`;
+    return `${API_CONFIG.BASE_URL}${path}${sep}v=hsmle_v20`;
   },
 
   resolvePdfDownloadUrl(productId) {

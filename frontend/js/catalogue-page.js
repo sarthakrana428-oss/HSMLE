@@ -1,5 +1,5 @@
 /**
- * HSMLE India Corporation - Machine Catalogues Archive Page Script
+ * HSMLE India - Machine Catalogues Archive Page Script
  * Renders all 681 machines with photos, names, model numbers, and direct PDF catalogue viewers.
  */
 
@@ -82,9 +82,9 @@ const CataloguePage = {
       .sort((a, b) => (countsBySlug[b.slug] || 0) - (countsBySlug[a.slug] || 0));
 
     if (select) {
-      select.innerHTML = `<option value="all">All Divisions (${this.allProducts.length} Machines)</option>` +
+      select.innerHTML = `<option value="all">All Divisions</option>` +
         activeCategories.map(c => `
-          <option value="${c.slug}">${c.name} (${countsBySlug[c.slug] || 0})</option>
+          <option value="${c.slug}">${c.name}</option>
         `).join('');
     }
 
@@ -96,7 +96,7 @@ const CataloguePage = {
           data-slug="all"
           class="cat-pill px-3 py-1.5 rounded-none border border-slate-900 font-bold whitespace-nowrap transition bg-blue-600 text-white  cursor-pointer"
         >
-          All (${this.allProducts.length})
+          All
         </button>
       ` + activeCategories.map(c => `
         <button 
@@ -105,7 +105,7 @@ const CataloguePage = {
           data-slug="${c.slug}"
           class="cat-pill px-3 py-1.5 rounded-none border border-slate-900 font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
         >
-          ${c.name} (${countsBySlug[c.slug] || 0})
+          ${c.name}
         </button>
       `).join('');
     }
@@ -192,9 +192,6 @@ const CataloguePage = {
                 onerror="this.onerror=null; this.src='assets/images/product-placeholder.svg';"
               >
             </a>
-            <div class="absolute bottom-2 right-2 px-2 py-0.5 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-mono font-bold">
-              ID #${p.id}
-            </div>
           </div>
 
           <!-- Card Content Body -->
@@ -203,9 +200,6 @@ const CataloguePage = {
               <!-- Model Number Badge & ID -->
               <div class="mb-1.5 flex items-center justify-between gap-1">
                 <div class="flex items-center gap-1.5 truncate">
-                  <span class="font-mono text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-300 px-1.5 py-0.5">
-                    ID #${p.id}
-                  </span>
                   <span class="font-mono text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-none truncate" title="${p.model_number || 'Standard Model'}">
                     ${p.model_number || 'HSMLE Standard'}
                   </span>

@@ -375,7 +375,7 @@ class SceneDirector:
         ly = 200
         canvas.paste(logo_scaled, (lx, ly), logo_scaled)
 
-        draw.text((self.width // 2 - 360, 360), "HSMLE INDIA CORPORATION", font=branding.font_outro, fill=(*COLOR_WHITE, a_int))
+        draw.text((self.width // 2 - 200, 360), "HSMLE INDIA", font=branding.font_outro, fill=(*COLOR_WHITE, a_int))
         draw.text((self.width // 2 - 270, 450), "Precision • Reliability • Engineering Excellence", font=branding.font_title_small, fill=(*COLOR_GOLD, a_int))
         draw.text((self.width // 2 - 440, 520), "Morta Works, Near Morta Bijlighar, Pillar No. 663, Meerut Road, Ghaziabad - 201003, Uttar Pradesh", font=branding.font_mono_bold, fill=(*COLOR_SLATE_LIGHT, a_int))
 

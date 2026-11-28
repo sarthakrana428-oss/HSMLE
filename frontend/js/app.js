@@ -283,7 +283,6 @@ async function loadNavCategories() {
           class="block px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center justify-between"
         >
           <span class="font-medium">${c.name}</span>
-          <span class="text-[11px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-none font-mono">${c.total_products}</span>
         </a>
       `
         )
@@ -299,7 +298,6 @@ async function loadNavCategories() {
           class="block py-1.5 text-xs text-slate-600 hover:text-blue-600 flex items-center justify-between"
         >
           <span>${c.name}</span>
-          <span class="text-[10px] text-slate-400 font-mono">${c.total_products}</span>
         </a>
       `
         )
@@ -311,7 +309,7 @@ async function loadNavCategories() {
     if (totalActiveProducts > 0) {
       document.querySelectorAll(".nav-label").forEach((el) => {
         if (el.innerHTML.includes("Products") && el.innerHTML.includes("All")) {
-          el.innerHTML = `All ${totalActiveProducts}<br>Products`;
+          el.innerHTML = `All<br>Products`;
         }
       });
     }

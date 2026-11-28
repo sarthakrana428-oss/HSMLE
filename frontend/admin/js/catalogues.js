@@ -1,5 +1,5 @@
 /**
- * HSMLE India Corporation - Machine Catalogue Manager
+ * HSMLE India - Machine Catalogue Manager
  * In-Portal Search, Live PDF Preview, Quick Replacement & Audit.
  */
 

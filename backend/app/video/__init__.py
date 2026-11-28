@@ -1,5 +1,5 @@
 """
-HSMLE India Corporation - Automated 30-Second Industrial Product Video Engine
+HSMLE India - Automated 30-Second Industrial Product Video Engine
 Produces professional, broadcast-quality 1080p MP4 videos for HSMLE machinery
 preserving 100% mechanical fidelity, technical specifications and corporate branding.
 """

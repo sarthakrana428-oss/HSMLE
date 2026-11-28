@@ -1,5 +1,5 @@
 /**
- * HSMLE India Corporation - Catalogue & Product Directory
+ * HSMLE India - Catalogue & Product Directory
  * Handles live search, category and subcategory filtering, grid vs list view,
  * pagination, sorting, and state synchronization.
  */
@@ -223,9 +223,8 @@ const Catalog = {
             <span class="division-icon-wrap">
               ${this.getCategoryIcon('all')}
             </span>
-            <span class="division-label font-semibold">All ${totalDivisions} Divisions</span>
+            <span class="division-label font-semibold">All Divisions</span>
           </div>
-          <span class="division-count-badge font-bold">${totalMachines}</span>
         </button>
 
         <div class="division-divider"></div>
@@ -247,7 +246,6 @@ const Catalog = {
                 </span>
                 <span class="division-label">${cat.name}</span>
               </div>
-              <span class="division-count-badge">${cat.total_products}</span>
             </button>
             ${
               cat.subcategories && cat.subcategories.length > 0
@@ -262,7 +260,6 @@ const Catalog = {
                       class="subcategory-nav-item ${isSubActive ? 'active' : ''}"
                     >
                       <span class="subcat-name truncate pr-1">• ${sub.name}</span>
-                      <span class="subcat-count">${sub.product_count}</span>
                     </button>
                   `;
                   })
@@ -515,15 +512,7 @@ const Catalog = {
         `
             : ''
         }
-        ${
-          !p.has_verified_image
-            ? `
-          <div class="absolute top-3 right-3 z-10 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-none ">
-            Image Replacement Pending
-          </div>
-        `
-            : ''
-        }
+
 
         <a href="product-detail.html?id=${p.id}" class="block bg-white relative p-2 border-b border-slate-900 flex items-center justify-center h-64 sm:h-72 overflow-hidden">
           <div class="w-full h-full bg-white p-1 flex items-center justify-center overflow-hidden">
@@ -535,9 +524,6 @@ const Catalog = {
               loading="lazy"
             >
           </div>
-          <div class="absolute bottom-2 right-2 px-2 py-0.5 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-mono font-bold">
-            ID #${p.id}
-          </div>
         </a>
 
         <div class="p-4 flex-1 flex flex-col justify-between">
@@ -546,12 +532,9 @@ const Catalog = {
               <div class="text-[10px] font-bold text-blue-600 uppercase tracking-wider leading-snug">
                 ${p.category_name}
               </div>
-              <div class="mt-1 flex items-center justify-between gap-1.5">
+              <div class="mt-1 flex items-center gap-1.5">
                 <span class="badge-model font-mono text-[10px] bg-slate-100 px-2 py-0.5 border border-slate-300 font-bold text-slate-800 truncate" title="${p.model_number || 'Standard'}">
                   ${p.model_number || 'Standard'}
-                </span>
-                <span class="font-mono text-[10px] text-slate-600 font-bold bg-slate-50 border border-slate-300 px-1.5 py-0.5 shrink-0" title="Machine ID #${p.id}">
-                  ID #${p.id}
                 </span>
               </div>
             </div>
@@ -634,15 +617,7 @@ const Catalog = {
 
     return `
       <div class="industrial-card bg-white rounded-none border-2 border-slate-900  overflow-hidden p-4 sm:p-5 flex flex-col sm:flex-row gap-5 items-center relative">
-        ${
-          !p.has_verified_image
-            ? `
-          <div class="absolute top-3 left-3 z-10 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-none ">
-            Image Replacement Pending
-          </div>
-        `
-            : ''
-        }
+
         <a href="product-detail.html?id=${p.id}" class="w-full sm:w-52 h-48 bg-white rounded-none border border-slate-900 p-2 flex items-center justify-center flex-shrink-0 border border-slate-900 -inner">
           <img 
             src="${imgUrl}" 
@@ -662,9 +637,6 @@ const Catalog = {
               <span class="text-slate-300">•</span>
               <span class="text-[11px] text-slate-500">
                 ${p.subcategory_name || 'Standard'}
-              </span>
-              <span class="font-mono text-[10px] text-slate-600 font-bold bg-slate-100 border border-slate-300 px-1.5 py-0.5 ml-2">
-                ID #${p.id}
               </span>
               <span class="badge-model ml-auto text-[11px]">
                 ${p.model_number || 'Standard'}

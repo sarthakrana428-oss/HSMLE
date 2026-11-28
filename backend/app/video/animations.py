@@ -139,13 +139,13 @@ class MotionGraphicsRenderer:
         draw.ellipse([(45, 20), (57, 32)], fill=(*COLOR_EMERALD, dot_a))
 
         # Branding & Location
-        draw.text((70, 16), "HSMLE INDIA CORPORATION", font=branding.font_mono_bold, fill=(255, 255, 255, 255))
-        draw.text((345, 16), "|", font=branding.font_mono, fill=(100, 116, 139, 255))
-        draw.text((365, 16), "MORTA WORKS, GHAZIABAD", font=branding.font_mono, fill=(*COLOR_GOLD_LIGHT, 255))
+        draw.text((70, 16), "HSMLE INDIA", font=branding.font_mono_bold, fill=(255, 255, 255, 255))
+        draw.text((220, 16), "|", font=branding.font_mono, fill=(100, 116, 139, 255))
+        draw.text((240, 16), "MORTA WORKS, GHAZIABAD", font=branding.font_mono, fill=(*COLOR_GOLD_LIGHT, 255))
 
         # Model
-        draw.text((630, 16), "|", font=branding.font_mono, fill=(100, 116, 139, 255))
-        draw.text((650, 16), f"MODEL: {model[:20]}", font=branding.font_mono_bold, fill=(241, 245, 249, 255))
+        draw.text((505, 16), "|", font=branding.font_mono, fill=(100, 116, 139, 255))
+        draw.text((525, 16), f"MODEL: {model[:20]}", font=branding.font_mono_bold, fill=(241, 245, 249, 255))
 
         # Right-aligned Live Status
         draw.text((1580, 16), "ISO 9001:2015 CERTIFIED", font=branding.font_mono_bold, fill=(*COLOR_EMERALD, 255))

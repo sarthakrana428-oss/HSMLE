@@ -15,8 +15,9 @@ def create_master_clean_projector():
     arr = np.array(im, dtype=np.float32)
     h, w, _ = arr.shape
     
-    cx, cy = 464, 260
-    r_glass = 149
+    # Accurate center and radius of the rotary screen
+    cx, cy = 484, 370
+    r_glass = 132
     col_x_min, col_x_max = 550, 723
     col_y_min, col_y_max = 85, 430
 
@@ -42,6 +43,14 @@ def create_master_clean_projector():
     for c in range(3):
         arr[:, :, c] = np.where(glass_mask, glass_surface[:, :, c], arr[:, :, c])
 
+    # Inpaint white pixels on the surrounding dial bezel (dist between 132 and 165)
+    dial_mask = (dist > r_glass) & (dist <= 165)
+    white_in_dial = dial_mask & np.all(arr >= 238, axis=-1)
+    
+    dial_silver = np.array([154.0, 159.0, 158.0])
+    for c in range(3):
+        arr[:, :, c] = np.where(white_in_dial, dial_silver[c], arr[:, :, c])
+
     # 2. Inpaint Column Cutouts
     col_mask = (Y >= col_y_min) & (Y <= col_y_max) & (X >= col_x_min) & (X <= col_x_max)
     white_in_col = col_mask & np.all(arr >= 240, axis=-1)
@@ -64,8 +73,91 @@ def create_master_clean_projector():
     for y in range(col_y_min, col_y_max):
         inpainted[y, col_x_max + 1:] = [255.0, 255.0, 255.0]
 
+    arr_out = np.clip(inpainted, 0, 255).astype(np.uint8)
+
+    # 3. Front Handwheel Openings (restore dark bellows behind spokes)
+    for y in range(735, 785):
+        for x in range(365, 480):
+            if np.all(arr_out[y, x] > 230):
+                arr_out[y, x] = [32, 34, 36]
+
+    # 4. Base & Feet Geometry Reconstruction
+    bot_y = np.zeros(w, dtype=np.int32)
+    for x in range(w):
+        if x < 297 or x > 749:
+            bot_y[x] = 0
+        elif x <= 312:
+            bot_y[x] = int(1062 + (x - 297) * (4.0 / 15.0))
+        elif x <= 342:
+            bot_y[x] = 1076
+        elif x <= 575:
+            bot_y[x] = int(1066 + (x - 342) * (32.0 / 233.0))
+        elif x <= 615:
+            bot_y[x] = 1108
+        else:
+            bot_y[x] = int(1098 - (x - 615) * (93.0 / 134.0))
+
+    # Inpaint any white cutout noise inside base metal
+    for x in range(297, 750):
+        y_lim = bot_y[x]
+        for y in range(max(950, y_lim - 60), y_lim):
+            if np.mean(arr_out[y, x]) > 230:
+                if x <= 312:
+                    arr_out[y, x] = [108, 112, 114]
+                elif (x >= 312 and x <= 342 and y >= 1063):
+                    arr_out[y, x] = [24, 26, 27]
+                elif (x >= 575 and x <= 615 and y >= 1095):
+                    arr_out[y, x] = [22, 24, 25]
+                elif x <= 575:
+                    arr_out[y, x] = [84, 89, 91]
+                else:
+                    arr_out[y, x] = [92, 96, 98]
+
+    # Solid rubber feet
+    for x in range(312, 343):
+        for y in range(1065, 1077):
+            arr_out[y, x] = [24, 26, 28]
+
+    for x in range(575, 616):
+        for y in range(1096, 1109):
+            arr_out[y, x] = [22, 24, 26]
+
+    # Subtle dark bottom lip groove along front face
+    for x in range(343, 575):
+        y_b = bot_y[x]
+        arr_out[y_b - 2:y_b, x] = [32, 35, 36]
+
+    # Wipe out all dirty legacy sawteeth/cutout noise below machine to pure white
+    for x in range(w):
+        y_lim = bot_y[x]
+        if y_lim > 0:
+            arr_out[y_lim:, x] = [255, 255, 255]
+
+    # 5. Synthesize Professional Studio Contact Shadow
+    shadow_canvas = Image.new("L", (w, h), 0)
+    s_draw = ImageDraw.Draw(shadow_canvas)
+    s_draw.ellipse([305, 1072, 350, 1084], fill=160)
+    s_draw.ellipse([568, 1102, 622, 1118], fill=175)
+    s_draw.polygon([
+        (310, 1075), (575, 1107), (640, 1100), (620, 1120), (330, 1088)
+    ], fill=90)
+
+    from PIL import ImageFilter
+    blurred_shadow = shadow_canvas.filter(ImageFilter.GaussianBlur(radius=4.5))
+    s_arr = np.array(blurred_shadow, dtype=np.float32) / 255.0
+
+    # Vectorized smooth shadow application
+    bot_y_arr = bot_y[np.newaxis, :]
+    y_coords = np.arange(h)[:, np.newaxis]
+    shadow_mask = (y_coords >= bot_y_arr - 1) & (bot_y_arr > 0)
+    factor = 1.0 - s_arr * 0.45
+
+    arr_final = arr_out.astype(np.float32)
+    for c in range(3):
+        arr_final[:, :, c] = np.where(shadow_mask, np.clip(arr_final[:, :, c] * factor, 0, 255), arr_final[:, :, c])
+
     # Convert to PIL for sharp reticle rendering
-    res_img = Image.fromarray(np.clip(inpainted, 0, 255).astype(np.uint8))
+    res_img = Image.fromarray(arr_final.astype(np.uint8))
     draw = ImageDraw.Draw(res_img)
 
     # Reticle outer border ring
@@ -152,7 +244,22 @@ cat_vpp200 = os.path.join(cat_dir, "BENCHTOP-VERTICAL-PROFILE-PROJECTOR-VPP-200.
 cat_vpp300 = os.path.join(cat_dir, "BENCHTOP-VERTICAL-PROFILE-PROJECTOR-VPP-300.pdf")
 
 update_catalogue_pdf(cat_vpp200, clean_pro)
-# For VPP-300 catalogue, check if 800x800 or clean_sq fits
 update_catalogue_pdf(cat_vpp300, clean_sq)
+
+# 4. Sync SQLite catalogue metadata
+import sqlite3
+import hashlib
+db_path = os.path.join(base_dir, "data", "hsmle.db")
+conn = sqlite3.connect(db_path)
+cur = conn.cursor()
+for slug, path in [("benchtop-vertical-profile-projector-vpp-200", cat_vpp200), ("benchtop-vertical-profile-projector-vpp-300", cat_vpp300)]:
+    if os.path.exists(path):
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            sha = hashlib.sha256(f.read()).hexdigest()
+        cur.execute("UPDATE products SET catalogue_size_bytes = ?, catalogue_sha256 = ? WHERE slug = ?", (size, sha, slug))
+        print(f"[DB] Updated {slug}: size={size}, sha={sha[:12]}...")
+conn.commit()
+conn.close()
 
 print("=== All Restorations Complete ===")

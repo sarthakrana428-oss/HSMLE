@@ -911,15 +911,7 @@ const ProductDetail = {
             `
                 : ''
             }
-            ${
-              !p.has_verified_image
-                ? `
-              <div class="absolute bottom-3 left-3 bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-3 py-1 rounded-none border border-slate-200 ">
-                Marked for Image Replacement (ID #${p.id})
-              </div>
-            `
-                : ''
-            }
+
           </div>
 
           ${
@@ -1002,9 +994,6 @@ const ProductDetail = {
             <div class="p-4 bg-white rounded-xl border border-slate-200 mb-4 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="px-2.5 py-1 bg-slate-900 text-white font-mono text-xs font-bold border border-slate-700">
-                    Machine ID: #${p.id}
-                  </span>
                   <span class="text-xs font-black text-slate-900 uppercase tracking-wider">Primary Model:</span>
                   <span class="px-2.5 py-1 bg-blue-600 text-white font-mono text-xs sm:text-sm font-bold rounded-none border border-slate-200">
                     ${p.model_number || 'Standard'}
@@ -1330,7 +1319,7 @@ const ProductDetail = {
         <h2 class="text-xl font-bold text-slate-900 mb-2">Product Not Found</h2>
         <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">${message || 'The requested machine model does not exist or has been relocated in the catalogue.'}</p>
         <a href="products.html" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-none border border-slate-200 text-xs  transition">
-          Browse All 713 Products
+          Browse All Products
         </a>
       </div>
     `;

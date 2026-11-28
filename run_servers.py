@@ -20,7 +20,7 @@ for cand in venv_candidates:
         break
 
 print("=" * 60)
-print("Starting HSMLE India Corporation Full-Stack Servers")
+print("Starting HSMLE India Full-Stack Servers")
 print(f"Using Python: {python_exe}")
 print("1. Backend API: http://127.0.0.1:8000")
 print("2. API Documentation: http://127.0.0.1:8000/docs")
