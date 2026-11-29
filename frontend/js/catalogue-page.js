@@ -1,6 +1,6 @@
 /**
  * HSMLE India - Machine Catalogues Archive Page Script
- * Renders all 681 machines with photos, names, model numbers, and direct PDF catalogue viewers.
+ * Renders all machines with photos, names, model numbers, and direct PDF catalogue viewers.
  */
 
 const CataloguePage = {
@@ -69,7 +69,7 @@ const CataloguePage = {
     const select = document.getElementById('catalogue-division-select');
     const pillsBar = document.getElementById('division-pills-bar');
 
-    // Count machines per category slug from actual 681 products
+    // Count machines per category slug from actual active products
     const countsBySlug = {};
     this.allProducts.forEach(p => {
       if (p.category_slug) {

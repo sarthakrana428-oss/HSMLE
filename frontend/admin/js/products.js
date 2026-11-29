@@ -160,6 +160,11 @@ const ProductManager = {
       this.state.total = data.total;
       this.state.totalPages = data.total_pages;
 
+      const headerCount = document.getElementById('header-inventory-count');
+      if (headerCount) {
+        headerCount.textContent = `(${data.total} Instruments)`;
+      }
+
       if (countDisplay) {
         countDisplay.textContent = `Showing ${data.items.length} of ${data.total} machines`;
       }
