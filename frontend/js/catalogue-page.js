@@ -182,13 +182,13 @@ const CataloguePage = {
       return `
         <div class="bg-white rounded-none border-2 border-slate-900  border border-slate-900  hover: hover:border-blue-300 transition-all flex flex-col overflow-hidden group">
           <!-- Machine Photograph Container -->
-          <div class="relative bg-white p-2 border-b border-slate-900 flex items-center justify-center h-64 sm:h-72 overflow-hidden">
+          <div class="relative bg-white p-1 border-b border-slate-900 flex items-center justify-center h-72 sm:h-80 md:h-88 overflow-hidden">
             <a href="product-detail.html?id=${p.id}" class="w-full h-full flex items-center justify-center">
               <img 
                 src="${imgSrc}" 
                 alt="${p.product_name}" 
                 loading="lazy" 
-                class="w-full h-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+                class="w-full h-full object-contain p-0 transition-transform duration-300 group-hover:scale-105"
                 onerror="this.onerror=null; this.src='assets/images/product-placeholder.svg';"
               >
             </a>

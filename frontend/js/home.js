@@ -214,7 +214,7 @@ const Home = {
                 </div>
               </div>
 
-              <a href="product-detail.html?id=${p.id}" class="block h-64 bg-white border border-slate-200 p-2 flex items-center justify-center overflow-hidden mb-3 relative">
+              <a href="product-detail.html?id=${p.id}" class="block h-72 sm:h-80 md:h-88 bg-white border border-slate-200 p-1 flex items-center justify-center overflow-hidden mb-3 relative">
                 <img 
                   src="${imgUrl}" 
                   alt="${p.product_name}" 

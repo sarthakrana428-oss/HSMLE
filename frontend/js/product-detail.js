@@ -879,7 +879,7 @@ const ProductDetail = {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
         <!-- Machine Media Gallery (Left Column) -->
         <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-6 flex flex-col items-center lg:sticky lg:top-24">
-          <div class="w-full h-96 sm:h-[480px] lg:h-[520px] bg-white rounded-lg border border-slate-200 p-2 flex items-center justify-center relative overflow-hidden group">
+          <div class="w-full h-[460px] sm:h-[560px] lg:h-[640px] bg-white rounded-lg border border-slate-200 p-1 flex items-center justify-center relative overflow-hidden group">
             <img 
               id="main-product-image"
               src="${imgUrl}" 

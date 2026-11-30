@@ -925,3 +925,14 @@ img {
   color: #1d4ed8 !important;
   font-weight: 700 !important;
 }
+
+/* Enhanced Industrial Machine Image Clarity & Full Presentation */
+.industrial-card img,
+#main-product-image,
+.group img[loading="lazy"] {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+

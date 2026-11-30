@@ -514,8 +514,8 @@ const Catalog = {
         }
 
 
-        <a href="product-detail.html?id=${p.id}" class="block bg-white relative p-2 border-b border-slate-900 flex items-center justify-center h-64 sm:h-72 overflow-hidden">
-          <div class="w-full h-full bg-white p-1 flex items-center justify-center overflow-hidden">
+        <a href="product-detail.html?id=${p.id}" class="block bg-white relative p-1 border-b border-slate-900 flex items-center justify-center h-72 sm:h-80 md:h-88 overflow-hidden">
+          <div class="w-full h-full bg-white p-0 flex items-center justify-center overflow-hidden">
             <img 
               src="${imgUrl}" 
               alt="${p.product_name}" 
@@ -618,7 +618,7 @@ const Catalog = {
     return `
       <div class="industrial-card bg-white rounded-none border-2 border-slate-900  overflow-hidden p-4 sm:p-5 flex flex-col sm:flex-row gap-5 items-center relative">
 
-        <a href="product-detail.html?id=${p.id}" class="w-full sm:w-52 h-48 bg-white rounded-none border border-slate-900 p-2 flex items-center justify-center flex-shrink-0 border border-slate-900 -inner">
+        <a href="product-detail.html?id=${p.id}" class="w-full sm:w-60 h-56 bg-white rounded-none border border-slate-900 p-1 flex items-center justify-center flex-shrink-0 border border-slate-900 -inner">
           <img 
             src="${imgUrl}" 
             alt="${p.product_name}" 
