@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Catalogue | Staff Portal | HSMLE INDIA</title>
+  <script src="../js/tailwind.min.js?v=1793637338"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0B2D56',
+              navyDark: '#071E3B',
+              gold: '#D99810',
+              blue: '#2563EB',
+              blueDark: '#1D4ED8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=1793637338">
+  <style>
+    .a4-sheet {
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="admin-sidebar-backdrop" class="fixed inset-0 bg-slate-950/60 z-40 hidden backdrop-blur-sm lg:hidden"></div>
+
+  <!-- Sidebar Navigation (populated dynamically by admin-app.js) -->
+  <aside id="admin-sidebar" class="fixed top-0 bottom-0 left-0 w-64 bg-slate-950 text-slate-300 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between border-r border-slate-800 shadow-2xl"></aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 shadow-xs">
+      <div class="flex items-center gap-3">
+        <button id="admin-mobile-toggle" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-slate-900 uppercase tracking-tight">Create Catalogue</h1>
+            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-300 uppercase">Official HSMLE Template</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Start from the official current HSMLE catalogue template or clone any existing machine catalogue to build your own PDF</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-reset-template" type="button" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 rounded-lg transition cursor-pointer">
+          Reset Official Template
+        </button>
+        <button id="btn-generate-pdf" type="button" class="px-3.5 py-2 bg-brand-navy hover:bg-brand-navyDark text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span>Generate PDF Preview</span>
+        </button>
+        <button id="btn-download-pdf" type="button" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download PDF</span>
+        </button>
+        <button id="btn-open-save-modal" type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          <span>Save / Publish</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Template Source Bar (Start Blank or Clone from Current Catalogue) -->
+    <div class="bg-slate-900 text-white px-4 sm:px-6 py-3 border-b border-slate-800">
+      <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 text-[10px] font-black uppercase bg-amber-500 text-slate-950 rounded">Template Source</span>
+          <span class="text-xs text-slate-300">Load any of the 669 current machine catalogues as your starting template, or edit the blank official HSMLE template below.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="clone-search-input" type="text" placeholder="Filter machines by name or model..." class="px-3 py-1.5 text-xs bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 w-52">
+          <select id="clone-product-select" class="px-3 py-1.5 text-xs bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-amber-400 max-w-xs">
+            <option value="">— Select existing catalogue to clone —</option>
+          </select>
+          <button id="btn-load-clone" type="button" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-lg transition cursor-pointer">
+            Load Template
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split Workspace: Left Editor Form | Right Live Preview & Real PDF -->
+    <main class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Interactive Catalogue Editor (7 cols) -->
+        <div class="xl:col-span-6 space-y-5">
+
+          <!-- 1. Identity & Branding -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">1. Product Identity & Header</h2>
+              <span id="loaded-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Official Blank Template</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Product Name <span class="text-red-500">*</span></label>
+                <input id="inp-product-name" type="text" placeholder="e.g. COMPUTERISED UNIVERSAL TESTING MACHINE" class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Model Number</label>
+                <input id="inp-model-number" type="text" placeholder="e.g. HSM-1000" class="w-full px-3 py-2 text-xs font-mono font-semibold border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">ISO / Quality Badge</label>
+                <input id="inp-iso-badge" type="text" placeholder="ISO 9001 : 2015" class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Category</label>
+                <select id="inp-category-id" class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-500">
+                  <option value="">Select category...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Subcategory</label>
+                <select id="inp-subcategory-id" class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-blue-500">
+                  <option value="">Select subcategory...</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Company Header Title</label>
+                <input id="inp-company-name" type="text" placeholder="HSMLE INDIA" class="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Hero Machine Photo -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">2. Hero Machine Image</h2>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                <input id="inp-apply-watermark" type="checkbox" checked class="rounded border-slate-300 text-blue-600">
+                <span>Standardize 1400×1400 + HSMLE Watermark</span>
+              </label>
+            </div>
+            <div class="p-4 flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-32 h-32 rounded-lg border-2 border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden shrink-0">
+                <img id="img-upload-preview" src="" alt="Preview" class="w-full h-full object-contain hidden">
+                <span id="img-upload-placeholder" class="text-[10px] text-slate-400 font-semibold text-center px-2">No Image Selected</span>
+              </div>
+              <div class="flex-1 w-full space-y-2">
+                <input id="inp-image-file" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                <p class="text-[11px] text-slate-500">Upload a JPG, PNG, or WEBP photo of the machine. Newly uploaded images are automatically placed on a clean pure-white 1400×1400 studio canvas.</p>
+                <div class="flex items-center gap-2">
+                  <button id="btn-clear-image" type="button" class="px-2.5 py-1 text-[11px] font-bold text-red-600 hover:bg-red-50 border border-red-200 rounded cursor-pointer hidden">Remove Image</button>
+                  <span id="img-source-status" class="text-[11px] text-slate-500 font-medium"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Product Description -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">3. Product Description</h2>
+            </div>
+            <div class="p-4">
+              <textarea id="inp-description" rows="4" placeholder="Enter detailed product overview and laboratory applications..." class="w-full px-3 py-2 text-xs leading-relaxed border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+          </section>
+
+          <!-- 4. Features & Applications -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">4. Features & Applications</h2>
+              <button id="btn-add-feature" type="button" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold rounded cursor-pointer">+ Add Bullet</button>
+            </div>
+            <div id="features-list" class="p-4 space-y-2"></div>
+          </section>
+
+          <!-- 5. Technical Specifications Table -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">5. Technical Specifications (Page 2 Table)</h2>
+              <div class="flex items-center gap-2">
+                <button id="btn-toggle-bulk-specs" type="button" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold rounded cursor-pointer">Bulk Paste</button>
+                <button id="btn-add-spec" type="button" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold rounded cursor-pointer">+ Add Row</button>
+              </div>
+            </div>
+            <div id="bulk-specs-panel" class="hidden px-4 pt-3 pb-2 bg-amber-50 border-b border-amber-200 space-y-2">
+              <p class="text-[11px] text-amber-900 font-semibold">Paste one specification per line using <code class="bg-white px-1 rounded">Parameter : Value</code> or tab-separated columns (from Excel/Word):</p>
+              <textarea id="inp-bulk-specs" rows="4" placeholder="Capacity : 1000 kN&#10;Accuracy : ±1%&#10;Power Supply : 415V AC, 50 Hz" class="w-full px-2.5 py-1.5 text-xs font-mono border border-amber-300 rounded bg-white"></textarea>
+              <div class="flex justify-end gap-2">
+                <button id="btn-apply-bulk-specs" type="button" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-black rounded cursor-pointer">Append Rows</button>
+              </div>
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="grid grid-cols-12 gap-2 text-[10px] font-black uppercase text-slate-500 px-1">
+                <div class="col-span-5">Parameter</div>
+                <div class="col-span-6">Specification</div>
+                <div class="col-span-1 text-right">Del</div>
+              </div>
+              <div id="specs-list" class="space-y-2"></div>
+            </div>
+          </section>
+
+          <!-- 6. Standard Accessories & Notes -->
+          <section class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200">
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-800">6. Standard Accessories & Notes (Optional)</h2>
+            </div>
+            <div class="p-4">
+              <textarea id="inp-accessories" rows="3" placeholder="Standard accessories, calibration certificate, optional fixtures..." class="w-full px-3 py-2 text-xs leading-relaxed border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+          </section>
+
+          <!-- 7. Official Company Footer (Collapsible) -->
+          <details class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <summary class="px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs font-black uppercase tracking-wider text-slate-800 cursor-pointer select-none flex items-center justify-between">
+              <span>7. Official Company Footer (Pre-filled with HSMLE Ghaziabad Details)</span>
+              <span class="text-[10px] font-semibold text-blue-600">Click to edit ▾</span>
+            </summary>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Registered Office</label>
+                <input id="inp-footer-office" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Workshop Address</label>
+                <input id="inp-footer-workshop" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Phone</label>
+                <input id="inp-footer-phone" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Email</label>
+                <input id="inp-footer-email" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Website</label>
+                <input id="inp-footer-website" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- RIGHT COLUMN: Sticky Live Template Preview & Real PDF Viewer (6 cols) -->
+        <div class="xl:col-span-6 xl:sticky xl:top-20 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="tab-live-preview" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500 text-slate-950 cursor-pointer transition">Live Template Preview</button>
+                <button id="tab-pdf-preview" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer transition">Real PDF Preview</button>
+              </div>
+              <span id="preview-status-pill" class="text-[10px] font-mono text-slate-300">A4 Official Layout</span>
+            </div>
+
+            <!-- Live HTML A4 Preview Pane -->
+            <div id="pane-live-preview" class="p-4 bg-slate-200/80 max-h-[82vh] overflow-y-auto space-y-5">
+              <!-- Page 1 Sheet -->
+              <div id="live-page-1" class="a4-sheet"></div>
+              <!-- Page 2 Sheet -->
+              <div id="live-page-2" class="a4-sheet"></div>
+            </div>
+
+            <!-- Real Generated PDF Iframe Pane -->
+            <div id="pane-pdf-preview" class="hidden bg-slate-800 h-[82vh] flex flex-col">
+              <div id="pdf-loading-state" class="hidden flex-1 flex flex-col items-center justify-center text-white gap-3 p-6">
+                <div class="w-8 h-8 border-4 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-xs font-bold">Rendering official A4 HSMLE PDF...</p>
+              </div>
+              <div id="pdf-empty-state" class="flex-1 flex flex-col items-center justify-center text-slate-300 gap-3 p-6 text-center">
+                <p class="text-xs font-semibold max-w-xs">Click <strong>Generate PDF Preview</strong> in the top bar to render and inspect the exact downloadable A4 PDF document.</p>
+                <button type="button" onclick="CatalogueBuilder.generatePdfPreview()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-lg cursor-pointer">Generate PDF Now</button>
+              </div>
+              <iframe id="pdf-preview-iframe" class="hidden w-full h-full border-0 bg-white"></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Save / Publish Modal -->
+  <div id="save-modal" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-brand-navy text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-black uppercase tracking-wider">Save or Publish Catalogue</h3>
+          <p class="text-[11px] text-slate-300 mt-0.5">Choose how you want to save this generated HSMLE catalogue</p>
+        </div>
+        <button id="btn-close-save-modal" type="button" class="text-slate-300 hover:text-white font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="save_mode" value="standalone" checked class="mt-0.5">
+            <div>
+              <div class="text-xs font-bold text-slate-900">Save as Standalone Custom Catalogue PDF</div>
+              <div class="text-[11px] text-slate-500">Saves the PDF in <code class="bg-slate-100 px-1 rounded">/static/catalogues/custom/</code> and gives you an instant download link without modifying existing products.</div>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="save_mode" value="attach_existing" class="mt-0.5">
+            <div class="flex-1">
+              <div class="text-xs font-bold text-slate-900">Attach / Replace Existing Product's Catalogue</div>
+              <div class="text-[11px] text-slate-500">Replaces the live PDF catalogue for a selected machine on the website.</div>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="save_mode" value="create_product" class="mt-0.5">
+            <div>
+              <div class="text-xs font-bold text-slate-900">Publish as Brand-New Product on Website</div>
+              <div class="text-[11px] text-slate-500">Creates a new live product entry with this PDF catalogue, standardized 1400×1400 photo, features, and specifications.</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Attach Existing Options -->
+        <div id="save-attach-options" class="hidden p-3 bg-blue-50 border border-blue-200 rounded-lg space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-blue-900 uppercase mb-1">Target Product</label>
+            <select id="save-target-product" class="w-full px-3 py-1.5 text-xs bg-white border border-blue-300 rounded-lg"></select>
+          </div>
+          <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-blue-900 cursor-pointer">
+            <input id="save-sync-fields" type="checkbox" class="rounded border-blue-300">
+            <span>Also update product's website description, features &amp; specs to match this catalogue</span>
+          </label>
+        </div>
+
+        <!-- Optional Custom Filename -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">PDF Filename (Optional)</label>
+          <input id="save-custom-filename" type="text" placeholder="Auto-generated from Product Name (e.g. HSM-1000.pdf)" class="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg">
+        </div>
+
+        <div id="save-result-box" class="hidden p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1.5"></div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="btn-cancel-save" type="button" class="px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-lg cursor-pointer">Close</button>
+        <button id="btn-confirm-save" type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg cursor-pointer shadow-xs">Save Catalogue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin-api.js?v=1796160000"></script>
+  <script src="js/admin-app.js?v=1796160000"></script>
+  <script src="js/create-catalogue.js?v=1796765380"></script>
+</body>
+</html>

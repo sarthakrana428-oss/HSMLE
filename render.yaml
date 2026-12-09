@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: hsmle-backend
+    runtime: python
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_EMAIL
+        value: info@hsmleindia.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: google_apps_script
+      - key: GOOGLE_APPS_SCRIPT_URL
+        sync: false
+      - key: GOOGLE_APPS_SCRIPT_SECRET
+        sync: false
+      - key: EMAIL_FROM
+        value: info@hsmleindia.com
+      - key: EMAIL_FROM_NAME
+        value: HSMLE India
+      - key: RFQ_NOTIFICATION_EMAIL
+        value: sales@hsmleindia.com

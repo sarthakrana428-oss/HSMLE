@@ -1,0 +1,55 @@
+!.env.example
+# ===================================================
+# Backup Files
+# Database Backups
+# Environment & Secrets
+# Frontend Build & Cache
+# HSMLE PORTAL — PRODUCTION .GITIGNORE
+# IDE & Editor
+# Local Certificates & Private Keys
+# Logs
+# Node & Frontend Dependencies
+# OS Metadata
+# Product Image Backups
+# Python
+# Python Cache Anywhere
+# Temporary Development Directories
+# Temporary Files
+# Testing & Coverage Artifacts
+**/__pycache__/
+**/temp/
+**/tmp/
+*.bak
+*.crt
+*.key
+*.log
+*.pem
+*.py[cod]
+*.pyc
+*.pyo
+*.temp
+*.tmp
+*.zip
+.DS_Store
+.cache/
+.coverage
+.env
+.env.*
+.idea/
+.pytest_cache/
+.venv/
+.vite/
+.vscode/
+Thumbs.db
+__pycache__/
+backend/data/backups/
+backend/static/images/products_backup/
+build/
+dist/
+env/
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+tmp_*
+venv/
+yarn-debug.log*
