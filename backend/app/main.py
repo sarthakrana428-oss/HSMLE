@@ -20,6 +20,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://hsmle--india-website.web.app",
+        "https://hsmle--india-website.firebaseapp.com",
         "https://hsmle-india-website.web.app",
         "https://hsmle-india-website.firebaseapp.com",
         "https://www.hsmleindia.in",
