@@ -6,9 +6,14 @@
 const ADMIN_TOKEN_KEY = 'hsmle_admin_token';
 const ADMIN_USER_KEY = 'hsmle_admin_user';
 
+const PRODUCTION_API_URL = 'https://hsmle-backend.onrender.com';
+
 const AdminAPI = {
   getBaseUrl() {
-    return (window.location.port === '8000') ? '' : `http://${window.location.hostname || '127.0.0.1'}:8000`;
+    const host = window.location.hostname || '127.0.0.1';
+    if (window.location.port === '8000') return '';
+    if (host === 'localhost' || host === '127.0.0.1') return `http://${host}:8000`;
+    return PRODUCTION_API_URL;
   },
 
   getToken() {

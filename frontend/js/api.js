@@ -3,9 +3,16 @@
  * Handles all communication with the FastAPI backend.
  */
 
+const PRODUCTION_API_URL = 'https://hsmle-backend.onrender.com';
+
 const API_CONFIG = {
-  // If frontend is served on 8000, use relative path, otherwise point to FastAPI server on the same host
-  BASE_URL: (window.location.port === '8000') ? '' : `http://${window.location.hostname || '127.0.0.1'}:8000`,
+  // Local dev: use relative path on port 8000 or local FastAPI on :8000; Production: use Render HTTPS backend
+  BASE_URL: (() => {
+    const host = window.location.hostname || '127.0.0.1';
+    if (window.location.port === '8000') return '';
+    if (host === 'localhost' || host === '127.0.0.1') return `http://${host}:8000`;
+    return PRODUCTION_API_URL;
+  })(),
   API_PREFIX: '/api',
 };
 
