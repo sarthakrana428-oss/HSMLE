@@ -46,6 +46,16 @@ def submit_enquiry(
     db.add(enq)
     db.commit()
     db.refresh(enq)
+
+    # Automated Notifications (Customer Acknowledgment & HSMLE Sales Alert)
+    try:
+        from ..services.notification_service import send_enquiry_confirmation, send_admin_enquiry_alert
+        send_enquiry_confirmation(enq=enq, db=db)
+        send_admin_enquiry_alert(enq=enq, db=db)
+    except Exception as notify_err:
+        import logging
+        logging.getLogger("enquiries").error(f"Failed to trigger enquiry notification emails: {notify_err}")
+
     return enq
 
 @router.get("", response_model=List[EnquiryResponse])

@@ -828,3 +828,139 @@ Client IP: {rfq.ip_address or 'Unknown'}
             sent_at=None
         )
 
+
+def send_enquiry_confirmation(enq, db: Session) -> Optional[NotificationRecord]:
+    """Dispatches an automated acknowledgment email to a customer who submits a Contact/Product Enquiry."""
+    now = datetime.datetime.utcnow()
+    recipient = (enq.email or "").strip().lower()
+    if not recipient or "@" not in recipient:
+        return None
+
+    subject = f"Enquiry Received — {enq.enquiry_number} | {settings.BRAND_NAME}"
+    esc_name = html.escape(enq.full_name or "Valued Customer")
+    esc_ref = html.escape(enq.enquiry_number or "")
+    esc_subject = html.escape(enq.subject or "Product Information Enquiry")
+    esc_msg = html.escape(enq.message or "")
+    esc_product = html.escape(f"{enq.product_name or ''} ({enq.model_number or ''})".strip(" ()"))
+
+    body_text = (
+        f"Dear {enq.full_name},\n\n"
+        f"Thank you for contacting {settings.BRAND_NAME}. We have received your enquiry ({enq.enquiry_number}).\n"
+        f"Subject: {enq.subject or 'Product Information Enquiry'}\n"
+        + (f"Product: {enq.product_name} ({enq.model_number or ''})\n" if enq.product_name else "")
+        + f"\nOur engineering and sales team will respond shortly.\n\n"
+        f"Regards,\n{settings.BRAND_NAME}\n{settings.OFFICIAL_EMAIL} | {settings.PRIMARY_PHONE}\n"
+    )
+    body_html = f"""<!DOCTYPE html>
+<html><body style="font-family: Arial, sans-serif; color: #1F2937; line-height: 1.6;">
+  <div style="max-width: 600px; margin: 0 auto; border: 1px solid #E5E7EB; border-radius: 6px; overflow: hidden;">
+    <div style="background: #111827; color: #FFFFFF; padding: 18px 24px;">
+      <h2 style="margin: 0; font-size: 18px;">{settings.BRAND_NAME} — Enquiry Confirmation</h2>
+      <div style="font-size: 12px; color: #D1D5DB;">Reference: {esc_ref}</div>
+    </div>
+    <div style="padding: 20px 24px;">
+      <p>Dear <strong>{esc_name}</strong>,</p>
+      <p>Thank you for reaching out to <strong>{settings.BRAND_NAME}</strong>. Your enquiry has been logged and assigned to our technical sales team.</p>
+      <p><strong>Subject:</strong> {esc_subject}</p>
+      {f'<p><strong>Instrument:</strong> {esc_product}</p>' if esc_product else ''}
+      <div style="background: #F9FAFB; border-left: 4px solid #2563EB; padding: 10px 14px; margin: 14px 0; white-space: pre-wrap;">{esc_msg}</div>
+      <p>Regards,<br><strong>{settings.BRAND_NAME}</strong><br>{settings.OFFICIAL_EMAIL} | {settings.PRIMARY_PHONE}</p>
+    </div>
+  </div>
+</body></html>"""
+
+    provider = (settings.EMAIL_PROVIDER or "google_apps_script").lower()
+    if provider in ("google_apps_script", "gas", "mailapp"):
+        return _dispatch_google_apps_script(
+            rfq_id=None,
+            rfq_reference=enq.enquiry_number,
+            recipient=recipient,
+            customer_name=enq.full_name or "Customer",
+            subject=subject,
+            body_text=body_text,
+            body_html=body_html,
+            db=db,
+            now=now,
+            idempotency_suffix="enq-cust",
+        )
+    return _record_email_result(
+        db=db,
+        existing_record=None,
+        rfq_id=None,
+        rfq_reference=enq.enquiry_number,
+        channel="email",
+        recipient=recipient,
+        status="failed",
+        provider_message_id=None,
+        error_summary=f"Unsupported EMAIL_PROVIDER '{provider}'.",
+        created_at=now,
+        sent_at=None,
+    )
+
+
+def send_admin_enquiry_alert(enq, db: Session) -> Optional[NotificationRecord]:
+    """Dispatches an internal alert email to HSMLE sales when a Contact/Product Enquiry is submitted."""
+    now = datetime.datetime.utcnow()
+    official_email = (settings.RFQ_NOTIFICATION_EMAIL or settings.OFFICIAL_EMAIL or "info@hsmleindia.com").strip().lower()
+    subject = f"New Website Enquiry — {enq.enquiry_number} | {enq.company_name}"
+
+    body_text = (
+        f"New Website Enquiry Received\n"
+        f"Reference: {enq.enquiry_number}\n"
+        f"Name: {enq.full_name}\n"
+        f"Company: {enq.company_name}\n"
+        f"Email: {enq.email}\n"
+        f"Phone: {enq.phone}\n"
+        f"Location: {enq.city or '-'}, {enq.country or 'India'}\n"
+        f"Product: {enq.product_name or '-'} ({enq.model_number or '-'})\n"
+        f"Subject: {enq.subject or '-'}\n\n"
+        f"Message:\n{enq.message}\n"
+    )
+    esc_msg = html.escape(enq.message or "")
+    body_html = f"""<!DOCTYPE html>
+<html><body style="font-family: Arial, sans-serif; color: #1F2937; line-height: 1.6;">
+  <div style="max-width: 620px; margin: 0 auto; border: 1px solid #E5E7EB; border-radius: 6px; overflow: hidden;">
+    <div style="background: #1E3A8A; color: #FFFFFF; padding: 16px 24px;">
+      <h2 style="margin: 0; font-size: 17px;">New Website Enquiry — {html.escape(enq.enquiry_number or '')}</h2>
+    </div>
+    <div style="padding: 20px 24px;">
+      <p><strong>Name:</strong> {html.escape(enq.full_name or '')}<br>
+      <strong>Company:</strong> {html.escape(enq.company_name or '')}<br>
+      <strong>Email:</strong> {html.escape(enq.email or '')}<br>
+      <strong>Phone:</strong> {html.escape(enq.phone or '')}<br>
+      <strong>Location:</strong> {html.escape(enq.city or '-')}, {html.escape(enq.country or 'India')}<br>
+      <strong>Product:</strong> {html.escape(enq.product_name or '-')} ({html.escape(enq.model_number or '-')})<br>
+      <strong>Subject:</strong> {html.escape(enq.subject or '-')}</p>
+      <div style="background: #F9FAFB; border-left: 4px solid #2563EB; padding: 10px 14px; white-space: pre-wrap;">{esc_msg}</div>
+    </div>
+  </div>
+</body></html>"""
+
+    provider = (settings.EMAIL_PROVIDER or "google_apps_script").lower()
+    if provider in ("google_apps_script", "gas", "mailapp"):
+        return _dispatch_google_apps_script(
+            rfq_id=None,
+            rfq_reference=enq.enquiry_number,
+            recipient=official_email,
+            customer_name="HSMLE Sales Team",
+            subject=subject,
+            body_text=body_text,
+            body_html=body_html,
+            db=db,
+            now=now,
+            idempotency_suffix="enq-admin",
+        )
+    return _record_email_result(
+        db=db,
+        existing_record=None,
+        rfq_id=None,
+        rfq_reference=enq.enquiry_number,
+        channel="email",
+        recipient=official_email,
+        status="failed",
+        provider_message_id=None,
+        error_summary=f"Unsupported EMAIL_PROVIDER '{provider}'.",
+        created_at=now,
+        sent_at=None,
+    )
+
